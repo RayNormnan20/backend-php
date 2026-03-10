@@ -1,0 +1,9 @@
+/vendor/
+/.env
+/.env.*
+/public/uploads/
+/storage/
+/logs/
+*.log
+phpunit.xml
+.phpunit.result.cache
