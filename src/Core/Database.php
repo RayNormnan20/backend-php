@@ -22,6 +22,10 @@ class Database
         ];
 
         if ($useSupabase) {
+            if (!in_array('pgsql', PDO::getAvailableDrivers(), true)) {
+                throw new \RuntimeException("Database connection failed: falta el driver PDO para PostgreSQL (pdo_pgsql). Habilítalo en tu php.ini o pon SUPABASE_ENABLED=false para usar MySQL.");
+            }
+
             $databaseUrl = $_ENV['SUPABASE_DATABASE_URL'] ?? ($_ENV['DATABASE_URL'] ?? '');
             $sslmode = $_ENV['DB_SSLMODE'] ?? 'require';
 
@@ -75,6 +79,10 @@ class Database
         $user = $_ENV['DB_USER'] ?? 'root';
         $pass = $_ENV['DB_PASSWORD'] ?? '';
         $charset = 'utf8mb4';
+
+        if (!in_array('mysql', PDO::getAvailableDrivers(), true)) {
+            throw new \RuntimeException("Database connection failed: falta el driver PDO para MySQL (pdo_mysql). Habilítalo en tu php.ini.");
+        }
 
         $dsn = "mysql:host=$host;port=$port;dbname=$db;charset=$charset";
         $options = [
